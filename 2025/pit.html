@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://www.thebluealliance.com; base-uri 'none'; form-action 'none'">
+  <title>Pit scouting</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../resources/css/scoutingPASS.css">
+  <!-- The questions on this form. -->
+  <script defer src="questions/pit.js"></script>
+  <script defer src="../resources/js/vendor/qrcode-generator-2.0.4.js"></script>
+  <script defer src="../resources/js/TBAInterface.js"></script>
+  <script defer src="../resources/js/version.js"></script>
+  <script defer src="../resources/js/scoutingPASS.js"></script>
+</head>
+<body>
+  <header class="site">
+    <h1><a href="../index.html">Orange Chaos</a> <span id="season"></span></h1>
+    <nav aria-label="Scouting type">
+      <a href="index.html">Match</a>
+      <a href="pit.html" aria-current="page">Pit</a>
+    </nav>
+  </header>
+
+  <div class="sticky">
+    <div class="bumper" id="bumper" role="status">
+      <span class="bumper-number" id="bumper-number"></span>
+      <span class="bumper-detail" id="bumper-detail"></span>
+    </div>
+    <nav class="steps" id="steps" aria-label="Form sections"></nav>
+  </div>
+
+  <main>
+    <noscript><p class="notice">This form needs JavaScript. Turn it on in your browser settings, then reload.</p></noscript>
+    <form id="scoutingForm" autocomplete="off" novalidate></form>
+
+    <section id="export" class="panel" aria-labelledby="export-title" hidden>
+      <h2 id="export-title" tabindex="-1">Export</h2>
+      <p id="export-summary"></p>
+      <button type="button" class="button primary" id="save-file">Save export file</button>
+      <p id="export-status" class="status" role="status"></p>
+      <h3>Backup QR code</h3>
+      <div id="qrcode"></div>
+      <button type="button" class="button" id="copy-data">Copy data</button>
+      <details>
+        <summary>Show raw data</summary>
+        <pre id="raw-data"></pre>
+      </details>
+    </section>
+  </main>
+
+  <div class="actions">
+    <button type="button" class="button" id="back">Back</button>
+    <button type="button" class="button primary" id="next">Next</button>
+  </div>
+
+  <dialog id="confirm-clear" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Clear without saving?</h2>
+    <p>You haven't saved or copied this entry. If you scanned the QR code, it's safe to clear.</p>
+    <div class="dialog-actions">
+      <button type="button" class="button" id="clear-cancel">Keep editing</button>
+      <button type="button" class="button primary" id="clear-confirm">Clear form</button>
+    </div>
+  </dialog>
+
+  <footer>
+    Built on <a href="https://github.com/PWNAGERobotics/ScoutingPASS" rel="noopener">ScoutingPASS</a> by FRC team 2451, PWNAGE. Licensed under GPL v3. <span id="version"></span>
+  </footer>
+</body>
+</html>
